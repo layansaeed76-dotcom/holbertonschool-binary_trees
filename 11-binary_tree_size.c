@@ -8,15 +8,15 @@
  */
 size_t binary_tree_size(const binary_tree_t *tree)
 {
-	size_t size1 = 0, size2 = 0, final_size = 0;
+	size_t size = 0;
 
 	if (!tree)
 		return (0);
 
-	size1 += binary_tree_size(tree->left);
-	size2 += binary_tree_size(tree->right);
+	size += binary_tree_size(tree->left);
+	size += binary_tree_size(tree->right);
+	size += 1;
 
-	final_size = size1 + size2 + 1;
 
-	return (final_size);
+	return (size);
 }
