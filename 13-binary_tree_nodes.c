@@ -8,19 +8,16 @@
  */
 size_t binary_tree_nodes(const binary_tree_t *tree)
 {
-	size_t node1 = 0, node2 = 0, final_node = 0;
+	size_t count = 0;
 
 	if (!tree)
 		return (0);
 
-	if (!tree->left && !tree->right)
-		return (0);
+	if (tree->left != NULL || tree->right != NULL)
+		count = 1;
 
+	count += binary_tree_nodes(tree->left);
+	count += binary_tree_nodes(tree->right);
 
-	node1 += binary_tree_nodes(tree->left);
-	node2 += binary_tree_nodes(tree->right);
-
-	final_node += node1 + node2 + 1;
-
-	return (final_node);
+	return (count);
 }
