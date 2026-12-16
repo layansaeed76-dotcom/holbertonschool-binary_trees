@@ -7,7 +7,7 @@
  */
 static int tree_height(const binary_tree_t *tree)
 {
-	size_t left_h = 0, right_h = 0;
+	int left_h = 0, right_h = 0;
 
 	if (tree == NULL)
 		return (0);
