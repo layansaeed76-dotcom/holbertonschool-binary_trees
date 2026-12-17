@@ -7,18 +7,19 @@
  */
 static int tree_height(const binary_tree_t *tree)
 {
-	int left_h, right_h;
+	int left_h = 0, right_h = 0;
+	
+	if (tree == NULL)
+		return (-1);
 
-	if (!tree)
-		return (0);
-
-	left_h = tree_height(tree->left);
-	right_h = tree_height(tree->right);
+	if (tree->left != NULL)
+		left_h = 1 + tree_height(tree->left);
+	if (tree->right != NULL)
+		right_h = 1 + tree_height(tree->right);
 
 	if (left_h > right_h)
-		return (left_h + 1);
-	else
-		return (right_h + 1);
+		return (left_h);
+	return (right_h);
 }
 /**
  * binary_tree_balance - Measures the balance factor of a binary tree
